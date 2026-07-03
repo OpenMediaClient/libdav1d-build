@@ -7,7 +7,7 @@ let package = Package(
     platforms: [.macOS(.v11), .iOS(.v14), .tvOS(.v14)],
     products: [
         .library(
-            name: "Libdav1d", 
+            name: "Libdav1d",
             targets: ["_Libdav1d"]
         ),
     ],
@@ -23,8 +23,8 @@ let package = Package(
 
         .binaryTarget(
             name: "Libdav1d",
-            url: "https://github.com/mpvkit/libdav1d-build/releases/download/1.5.3/Libdav1d.xcframework.zip",
-            checksum: "d1a32ae6a1f0193e9f05c44c9176844af7f6d2a58cb33843f6f1b8dfd9224083"
+            url: "https://github.com/mpvkit/libdav1d-build/releases/download/1.5.3-neon/Libdav1d.xcframework.zip",
+            checksum: "7965ecf274af5448fa830bc1fec4e78257cf1d7509ed1cd95e32023b7bdff965"
         ),
         //AUTO_GENERATE_TARGETS_END//
     ]
