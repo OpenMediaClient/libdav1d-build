@@ -47,7 +47,7 @@ enum Library: String, CaseIterable, BuildLibrary {
 
 private class BuildDav1d: BaseBuild {
     init(options: ArgumentOptions) {
-        super.init(library: .libdav1d, options: options)
+        super.init(library: Library.libdav1d, options: options)
     }
 
     override func beforeBuild() throws {
@@ -64,11 +64,16 @@ private class BuildDav1d: BaseBuild {
 
     override func arguments(platform _: PlatformType, arch _: ArchType) -> [String] {
         [
-            "-Denable_asm=false",   // disable "No platform load command found" warning after xcode 15
+            // asm stays ON: dav1d's arm64 NEON is assembled by clang (proper
+            // LC_BUILD_VERSION); disabling it decodes AV1 with scalar C code,
+            // several times slower. The Xcode 15 "No platform load command
+            // found" warning only ever came from nasm-built x86 objects and
+            // is cosmetic.
+            "-Denable_asm=true",
 
             "-Denable_tests=false",
-            "-Denable_tools=false", 
-            "-Denable_examples=false", 
+            "-Denable_tools=false",
+            "-Denable_examples=false",
             "-Dxxhash_muxer=disabled",
         ]
     }
