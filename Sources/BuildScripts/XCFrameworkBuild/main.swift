@@ -36,8 +36,8 @@ enum Library: String, CaseIterable, BuildLibrary {
             return  [
                 .target(
                     name: "Libdav1d",
-                    url: "https://github.com/mpvkit/libdav1d-build/releases/download/\(releaseVersion)/Libdav1d.xcframework.zip",
-                    checksum: "https://github.com/mpvkit/libdav1d-build/releases/download/\(releaseVersion)/Libdav1d.xcframework.checksum.txt"
+                    url: "https://github.com/PlezyOrg/libdav1d-build/releases/download/\(releaseVersion)/Libdav1d.xcframework.zip",
+                    checksum: "https://github.com/PlezyOrg/libdav1d-build/releases/download/\(releaseVersion)/Libdav1d.xcframework.checksum.txt"
                 ),
             ]
         }
